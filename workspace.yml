@@ -1,0 +1,67 @@
+workspaces:
+  - name: frontend
+    description: Frontend development workspace
+    folders:
+      - path: ./frontend
+        name: Frontend App
+    settings:
+      typescript.preferences.includePackageJsonAutoImports: on
+      editor.formatOnSave: true
+      editor.codeActionsOnSave:
+        source.organizeImports: explicit
+    extensions:
+      recommendations:
+        - esbenp.prettier-vscode
+        - bradlc.vscode-tailwindcss
+        - ms-vscode.vscode-typescript-next
+    tasks:
+      - label: "Start Dev Server"
+        type: shell
+        command: "npm run dev"
+        group: build
+        presentation:
+          echo: true
+          reveal: always
+          focus: false
+          panel: shared
+
+  - name: backend
+    description: Backend API workspace
+    folders:
+      - path: ./backend
+        name: Backend API
+    settings:
+      python.defaultInterpreterPath: ./venv/bin/python
+      python.linting.enabled: true
+      python.linting.pylintEnabled: true
+      editor.formatOnSave: true
+    extensions:
+      recommendations:
+        - ms-python.python
+        - ms-python.black-formatter
+        - ms-python.pylint
+    tasks:
+      - label: "Start API Server"
+        type: shell
+        command: "python manage.py runserver"
+        group: build
+        presentation:
+          echo: true
+          reveal: always
+          focus: false
+          panel: shared
+      - label: "Run Tests"
+        type: shell
+        command: "python -m pytest"
+        group: test
+        presentation:
+          echo: true
+          reveal: always
+          focus: false
+          panel: shared
+
+global_settings:
+  editor.tabSize: 2
+  editor.insertSpaces: true
+  files.autoSave: afterDelay
+  files.autoSaveDelay: 1000
